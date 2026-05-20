@@ -1,0 +1,131 @@
+
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT Engineer Portfolio</title>
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Courier New', Courier, monospace; }
+        body { background-color: #0b0f19; color: #00ff66; overflow-x: hidden; }
+        
+        a { color: #00e5ff; text-decoration: none; }
+        
+        section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 60px 20px;
+        }
+
+        /* Hero Section - Tema Terminal */
+        .hero { background: radial-gradient(circle at center, #111827 0%, #0b0f19 100%); text-align: center; }
+        .terminal-box { background-color: #111c30; padding: 30px; border-radius: 8px; border: 1px solid #1e293b; box-shadow: 0 0 20px rgba(0, 255, 102, 0.1); max-width: 600px; width: 100%; }
+        .hero h1 { font-size: 2.5rem; color: #ffffff; margin-bottom: 15px; }
+        .typing-text { color: #00ff66; font-size: 1.5rem; border-right: 2px solid #00ff66; animation: blink 0.75s step-end infinite; white-space: nowrap; }
+
+        /* Skills Section */
+        .skills { background-color: #0f172a; color: #fff; width: 100%; }
+        .skills-grid { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; margin-top: 30px; }
+        .skill-badge { background: #1e293b; padding: 15px 25px; border-radius: 30px; font-weight: bold; border: 1px solid #334155; transition: all 0.3s ease; display: flex; align-items: center; gap: 10px;}
+        .skill-badge:hover { transform: scale(1.1); border-color: #00ff66; box-shadow: 0 0 15px rgba(0, 255, 102, 0.4); color: #00ff66; }
+
+        /* Projects Section */
+        .projects { max-width: 1100px; width: 100%; margin: 0 auto; color: #fff;}
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; width: 100%; margin-top: 40px; }
+        .card { background-color: #111827; padding: 25px; border-radius: 8px; border-left: 4px solid #00e5ff; transition: all 0.3s; }
+        .card:hover { transform: translateY(-5px); background-color: #1e293b; box-shadow: 0 10px 20px rgba(0, 229, 255, 0.1); }
+        .card h3 { color: #00e5ff; margin-bottom: 10px; }
+        .card p { color: #94a3b8; font-size: 0.95rem; line-height: 1.5; }
+
+        /* Animasi Kursor Berkedip */
+        @keyframes blink { from, to { border-color: transparent } 50% { border-color: #00ff66; } }
+    </style>
+</head>
+<body>
+
+    <section class="hero">
+        <div class="terminal-box" data-aos="zoom-in" data-aos-duration="800">
+            <h1>$ root@user: ~#</h1>
+            <p style="color: #94a3b8; margin-bottom: 20px;">Halo, nama saya [Nama Kamu].</p>
+            <div style="display: inline-block;">
+                <span class="typing-text" id="roles"></span>
+            </div>
+        </div>
+    </section>
+
+    <section class="skills">
+        <h2 data-aos="fade-right">_Keahlian_Teknis</h2>
+        <div class="skills-grid">
+            <div class="skill-badge" data-aos="fade-up" data-aos-delay="100"><i class="fab fa-linux"></i> Linux OS</div>
+            <div class="skill-badge" data-aos="fade-up" data-aos-delay="200"><i class="fab fa-docker"></i> Docker & K8s</div>
+            <div class="skill-badge" data-aos="fade-up" data-aos-delay="300"><i class="fab fa-aws"></i> AWS Cloud</div>
+            <div class="skill-badge" data-aos="fade-up" data-aos-delay="400"><i class="fas fa-network-wired"></i> Cisco Networking</div>
+            <div class="skill-badge" data-aos="fade-up" data-aos-delay="500"><i class="fab fa-python"></i> Python Automation</div>
+        </div>
+    </section>
+
+    <section class="projects">
+        <h2 data-aos="fade-right">_Proyek_Infrastruktur</h2>
+        <div class="grid">
+            <div class="card" data-aos="fade-up">
+                <h3><i class="fas fa-server"></i> Automated CI/CD Pipeline</h3>
+                <p>Membangun pipa automasi deployment menggunakan Jenkins, Docker, dan GitHub Actions untuk memangkas waktu rilis aplikasi sebesar 40%.</p>
+            </div>
+            <div class="card" data-aos="fade-up" data-aos-delay="200">
+                <h3><i class="fas fa-cloud"></i> AWS Cloud Migration</h3>
+                <p>Bermigrasi dari server on-premise ke arsitektur AWS Cloud (EC2, S3, RDS) dengan pendekatan High Availability dan auto-scaling.</p>
+            </div>
+            <div class="card" data-aos="fade-up" data-aos-delay="400">
+                <h3><i class="fas fa-shield-alt"></i> Network Security Hardening</h3>
+                <p>Mengonfigurasi firewall perusahaan, segmentasi VLAN, dan sistem IDS/IPS untuk mendeteksi serta memitigasi ancaman siber.</p>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+        AOS.init({ once: true });
+
+        // Efek Mengetik Sederhana
+        const roles = ["IT Engineer...", "Cloud Specialist...", "DevOps Enthusiast..."];
+        let currentRoleIdx = 0;
+        let charIdx = 0;
+        let isDeleting = false;
+        const targetElement = document.getElementById("roles");
+
+        function type() {
+            const currentFullText = roles[currentRoleIdx];
+            if (isDeleting) {
+                targetElement.textContent = currentFullText.substring(0, charIdx - 1);
+                charIdx--;
+            } else {
+                targetElement.textContent = currentFullText.substring(0, charIdx + 1);
+                charIdx++;
+            }
+
+            let typeSpeed = 100;
+            if (isDeleting) typeSpeed /= 2;
+
+            if (!isDeleting && charIdx === currentFullText.length) {
+                typeSpeed = 2000; // Berhenti sebentar saat teks penuh
+                isDeleting = true;
+            } else if (isDeleting && charIdx === 0) {
+                isDeleting = false;
+                currentRoleIdx = (currentRoleIdx + 1) % roles.length;
+                typeSpeed = 500;
+            }
+
+            setTimeout(type, typeSpeed);
+        }
+
+        document.addEventListener("DOMContentLoaded", () => setTimeout(type, 500));
+    </script>
+</body>
+</html>
